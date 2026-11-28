@@ -113,33 +113,47 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Widget imageWidget;
+    if (imageUrl.isEmpty) {
+      imageWidget = Center(child: Icon(fallbackIcon, size: iconSize, color: kPrimaryPink.withAlpha(180)));
+    } else if (imageUrl.startsWith('assets/')) {
+      imageWidget = Image.asset(
+        imageUrl,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, __, ___) =>
+            Center(child: Icon(fallbackIcon, size: iconSize, color: kPrimaryPink.withAlpha(180))),
+      );
+    } else {
+      imageWidget = Image.network(
+        imageUrl,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        height: double.infinity,
+        loadingBuilder: (_, child, prog) {
+          if (prog == null) return child;
+          return Center(
+            child: SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  value: prog.expectedTotalBytes != null
+                      ? prog.cumulativeBytesLoaded / prog.expectedTotalBytes!
+                      : null,
+                  color: kPrimaryPink),
+            ),
+          );
+        },
+        errorBuilder: (_, __, ___) =>
+            Center(child: Icon(fallbackIcon, size: iconSize, color: kPrimaryPink.withAlpha(180))),
+      );
+    }
+
     return Container(
       color: kLightPink,
-      child: imageUrl.isEmpty
-          ? Center(child: Icon(fallbackIcon, size: iconSize, color: kPrimaryPink.withAlpha(180)))
-          : Image.network(
-              imageUrl,
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-              loadingBuilder: (_, child, prog) {
-                if (prog == null) return child;
-                return Center(
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        value: prog.expectedTotalBytes != null
-                            ? prog.cumulativeBytesLoaded / prog.expectedTotalBytes!
-                            : null,
-                        color: kPrimaryPink),
-                  ),
-                );
-              },
-              errorBuilder: (_, __, ___) =>
-                  Center(child: Icon(fallbackIcon, size: iconSize, color: kPrimaryPink.withAlpha(180))),
-            ),
+      child: imageWidget,
     );
   }
 }

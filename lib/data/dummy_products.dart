@@ -11,7 +11,7 @@ const List<Product> dummyProducts = [
     category: 'Electronics',
     price: 2499,
     description: 'Over-ear Bluetooth headphones with active noise isolation.',
-    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400',
+    imageUrl: 'assets/products/p1.jpg',
     icon: Icons.headphones_outlined,
   ),
   Product(
@@ -20,7 +20,7 @@ const List<Product> dummyProducts = [
     category: 'Electronics',
     price: 3299,
     description: 'Water-resistant smartwatch with heart-rate and step tracking.',
-    imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400',
+    imageUrl: 'assets/products/p2.jpg',
     icon: Icons.watch_outlined,
   ),
   Product(
@@ -29,7 +29,7 @@ const List<Product> dummyProducts = [
     category: 'Electronics',
     price: 1799,
     description: 'Compact wireless speaker with rich bass and 12-hour battery.',
-    imageUrl: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400',
+    imageUrl: 'assets/products/p3.jpg',
     icon: Icons.speaker_outlined,
   ),
   Product(
@@ -38,7 +38,7 @@ const List<Product> dummyProducts = [
     category: 'Fashion',
     price: 899,
     description: 'Breathable regular-fit 100% cotton shirt for everyday wear.',
-    imageUrl: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400',
+    imageUrl: 'assets/products/p4.jpg',
     icon: Icons.checkroom_outlined,
   ),
   Product(
@@ -47,7 +47,7 @@ const List<Product> dummyProducts = [
     category: 'Fashion',
     price: 2199,
     description: 'Lightweight cushioned running shoes for daily training.',
-    imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400',
+    imageUrl: 'assets/products/p5.jpg',
     icon: Icons.directions_run_outlined,
   ),
   Product(
@@ -56,7 +56,7 @@ const List<Product> dummyProducts = [
     category: 'Fashion',
     price: 1999,
     description: 'Durable washed denim jacket with button closure.',
-    imageUrl: 'https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=400',
+    imageUrl: 'assets/products/p6.jpg',
     icon: Icons.dry_cleaning_outlined,
   ),
   Product(
@@ -65,7 +65,7 @@ const List<Product> dummyProducts = [
     category: 'Home',
     price: 399,
     description: 'Minimalist matte ceramic mug suitable for hot and cold drinks.',
-    imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400',
+    imageUrl: 'assets/products/p7.jpg',
     icon: Icons.coffee_outlined,
   ),
   Product(
@@ -74,7 +74,7 @@ const List<Product> dummyProducts = [
     category: 'Home',
     price: 1199,
     description: 'Adjustable study lamp with warm and cool brightness modes.',
-    imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400',
+    imageUrl: 'assets/products/p8.jpg',
     icon: Icons.lightbulb_outline,
   ),
   Product(
@@ -83,7 +83,7 @@ const List<Product> dummyProducts = [
     category: 'Accessories',
     price: 699,
     description: 'Slim bifold wallet with multiple card slots and bill compartment.',
-    imageUrl: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400',
+    imageUrl: 'assets/products/p9.jpg',
     icon: Icons.account_balance_wallet_outlined,
   ),
   Product(
@@ -92,7 +92,7 @@ const List<Product> dummyProducts = [
     category: 'Accessories',
     price: 1499,
     description: 'Water-repellent commuter backpack with padded 15-inch sleeve.',
-    imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400',
+    imageUrl: 'assets/products/p10.jpg',
     icon: Icons.backpack_outlined,
   ),
 ];
