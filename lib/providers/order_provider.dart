@@ -3,21 +3,17 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-// Conditionally import dart:html for Web local storage without breaking non-web
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
-
 import '../models/order.dart';
 import '../models/product.dart';
+import '../services/storage_service.dart';
 import 'cart_provider.dart';
 
-/// Manages placed orders with web localStorage persistence and exposes them reactively.
+/// Manages placed orders and exposes them reactively to the widget tree.
 class OrderProvider extends ChangeNotifier {
   OrderProvider() {
     _loadOrdersFromStorage();
   }
 
-  static const String _storageKey = 'ecommerce_placed_orders_v1';
   final List<Order> _orders = [];
   int _orderSequence = 0;
 
@@ -33,9 +29,8 @@ class OrderProvider extends ChangeNotifier {
   }
 
   void _loadOrdersFromStorage() {
-    if (!kIsWeb) return;
     try {
-      final jsonString = html.window.localStorage[_storageKey];
+      final jsonString = StorageService.loadOrders();
       if (jsonString != null && jsonString.isNotEmpty) {
         final List<dynamic> list = jsonDecode(jsonString) as List<dynamic>;
         _orders.clear();
@@ -46,17 +41,16 @@ class OrderProvider extends ChangeNotifier {
         }
       }
     } catch (e) {
-      debugPrint('Failed to load orders from storage: $e');
+      debugPrint('Failed to load orders: $e');
     }
   }
 
   void _saveOrdersToStorage() {
-    if (!kIsWeb) return;
     try {
       final jsonList = _orders.map((o) => _orderToJson(o)).toList();
-      html.window.localStorage[_storageKey] = jsonEncode(jsonList);
+      StorageService.saveOrders(jsonEncode(jsonList));
     } catch (e) {
-      debugPrint('Failed to save orders to storage: $e');
+      debugPrint('Failed to save orders: $e');
     }
   }
 
