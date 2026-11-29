@@ -20,7 +20,6 @@ const kTextSub      = Color(0xFF777078);
 // ─────────────────────────────────────────────────────────────────────────────
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
   runApp(const ECommerceApp());
 }
 

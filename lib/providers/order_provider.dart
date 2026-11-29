@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../data/dummy_products.dart';
 import '../models/order.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
@@ -39,6 +40,7 @@ class OrderProvider extends ChangeNotifier {
             _orders.add(_orderFromJson(item));
           }
         }
+        _orderSequence = _orders.length;
       }
     } catch (e) {
       debugPrint('Failed to load orders: $e');
