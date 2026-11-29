@@ -28,9 +28,9 @@ class OrderProvider extends ChangeNotifier {
     return 'ORD-${timestamp.millisecondsSinceEpoch}-$_orderSequence';
   }
 
-  Future<void> _loadOrdersFromStorage() async {
+  void _loadOrdersFromStorage() {
     try {
-      final jsonString = await StorageService.loadOrders();
+      final jsonString = StorageService.loadOrders();
       if (jsonString != null && jsonString.isNotEmpty) {
         final List<dynamic> list = jsonDecode(jsonString) as List<dynamic>;
         _orders.clear();
@@ -39,17 +39,16 @@ class OrderProvider extends ChangeNotifier {
             _orders.add(_orderFromJson(item));
           }
         }
-        notifyListeners();
       }
     } catch (e) {
       debugPrint('Failed to load orders: $e');
     }
   }
 
-  Future<void> _saveOrdersToStorage() async {
+  void _saveOrdersToStorage() {
     try {
       final jsonList = _orders.map((o) => _orderToJson(o)).toList();
-      await StorageService.saveOrders(jsonEncode(jsonList));
+      StorageService.saveOrders(jsonEncode(jsonList));
     } catch (e) {
       debugPrint('Failed to save orders: $e');
     }
