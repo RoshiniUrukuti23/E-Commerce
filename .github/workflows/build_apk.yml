@@ -40,17 +40,18 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Build Android APK
-        id: build_apk
-        run: |
-          flutter build apk --release > build_apk.log 2>&1
+        run: flutter build apk --release > build_apk.log 2>&1
 
-      - name: Upload Build Log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-apk-log
-          path: build_apk.log
-          if-no-files-found: ignore
+      - name: Push Error Log on Failure
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b build-error-log
+          tail -n 120 build_apk.log > error_log.txt
+          git add error_log.txt
+          git commit -m "Build error log"
+          git push -f origin build-error-log
 
       - name: Build Web
         run: flutter build web --release --base-href "/E-Commerce/"
