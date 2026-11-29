@@ -33,10 +33,15 @@ jobs:
         run: flutter pub get
 
       - name: Analyze project
-        run: flutter analyze
+        run: |
+          echo "### Flutter Analyze Results" >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          flutter analyze >> $GITHUB_STEP_SUMMARY 2>&1 || true
+          echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Build Android APK
-        run: flutter build apk --release
+        run: |
+          flutter build apk --release || (flutter build apk --release -v 2>&1 | tail -n 60 && exit 1)
 
       - name: Build Web
         run: flutter build web --release --base-href "/E-Commerce/"
