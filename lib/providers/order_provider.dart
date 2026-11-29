@@ -84,19 +84,21 @@ class OrderProvider extends ChangeNotifier {
     final itemsList = (json['items'] as List<dynamic>? ?? []).map((i) {
       final itemMap = i as Map<String, dynamic>;
       final pMap = itemMap['product'] as Map<String, dynamic>;
-      final codePoint = (pMap['iconCodePoint'] as num?)?.toInt() ?? Icons.shopping_bag_outlined.codePoint;
-      final fontFamily = pMap['iconFontFamily'] as String?;
-      final fontPackage = pMap['iconFontPackage'] as String?;
-
-      final product = Product(
-        id: pMap['id'] as String? ?? '',
-        name: pMap['name'] as String? ?? '',
-        category: pMap['category'] as String? ?? '',
-        price: (pMap['price'] as num?)?.toDouble() ?? 0.0,
-        description: pMap['description'] as String? ?? '',
-        imageUrl: pMap['imageUrl'] as String? ?? '',
-        icon: IconData(codePoint, fontFamily: fontFamily, fontPackage: fontPackage),
-      );
+      final pId = pMap['id'] as String? ?? '';
+      Product product;
+      try {
+        product = dummyProducts.firstWhere((p) => p.id == pId);
+      } catch (_) {
+        product = Product(
+          id: pId,
+          name: pMap['name'] as String? ?? '',
+          category: pMap['category'] as String? ?? '',
+          price: (pMap['price'] as num?)?.toDouble() ?? 0.0,
+          description: pMap['description'] as String? ?? '',
+          imageUrl: pMap['imageUrl'] as String? ?? '',
+          icon: Icons.shopping_bag_outlined,
+        );
+      }
       return CartItem(
         product: product,
         quantity: (itemMap['quantity'] as num?)?.toInt() ?? 1,

@@ -33,25 +33,10 @@ jobs:
         run: flutter pub get
 
       - name: Analyze project
-        run: |
-          echo "### Flutter Analyze Results" >> $GITHUB_STEP_SUMMARY
-          echo '```' >> $GITHUB_STEP_SUMMARY
-          flutter analyze >> $GITHUB_STEP_SUMMARY 2>&1 || true
-          echo '```' >> $GITHUB_STEP_SUMMARY
+        run: flutter analyze
 
       - name: Build Android APK
-        run: flutter build apk --release > build_apk.log 2>&1
-
-      - name: Push Error Log on Failure
-        if: failure()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -b build-error-log
-          tail -n 120 build_apk.log > error_log.txt
-          git add error_log.txt
-          git commit -m "Build error log"
-          git push -f origin build-error-log
+        run: flutter build apk --release --no-tree-shake-icons
 
       - name: Build Web
         run: flutter build web --release --base-href "/E-Commerce/"
