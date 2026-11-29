@@ -1,18 +1,29 @@
-// Conditional import to support web localStorage without breaking Android APK compilation
-import 'storage_service_stub.dart'
-    if (dart.library.html) 'storage_service_web.dart' as platform_storage;
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// Platform-safe storage service for caching placed orders.
+/// Platform-safe, persistent storage service for caching placed orders.
+/// Works seamlessly across Android, iOS, and Web.
 class StorageService {
   static const String _key = 'ecommerce_placed_orders_v1';
 
-  /// Saves raw JSON string to storage if on web, or no-op on non-web.
-  static void saveOrders(String jsonString) {
-    platform_storage.saveStringToStorage(_key, jsonString);
+  /// Saves raw JSON string to persistent storage (SharedPreferences / LocalStorage).
+  static Future<void> saveOrders(String jsonString) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_key, jsonString);
+    } catch (e) {
+      debugPrint('Failed to save orders to persistent storage: $e');
+    }
   }
 
-  /// Loads raw JSON string from storage if on web, or returns null.
-  static String? loadOrders() {
-    return platform_storage.loadStringFromStorage(_key);
+  /// Loads raw JSON string from persistent storage, or returns null.
+  static Future<String?> loadOrders() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return prefs.getString(_key);
+    } catch (e) {
+      debugPrint('Failed to load orders from persistent storage: $e');
+      return null;
+    }
   }
 }
