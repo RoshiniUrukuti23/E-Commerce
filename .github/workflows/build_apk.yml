@@ -1,4 +1,4 @@
-name: Build and Release Flutter APK
+name: Build, Release APK and Deploy Web
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -32,8 +32,11 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
+      - name: Build Android APK
         run: flutter build apk --release
+
+      - name: Build Web
+        run: flutter build web --release --base-href "/E-Commerce/"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
@@ -42,12 +45,31 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
-      - name: Create or Update GitHub Release
+      - name: Upload Web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+          if-no-files-found: error
+
+      - name: Release APK to latest tag
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: "E-Commerce App Release (Latest)"
           body: "Direct download for the latest E-Commerce mobile application APK."
           files: build/app/outputs/flutter-apk/app-release.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release APK to v1.0.0 tag
+        uses: softprops/action-gh-release@v2
+        continue-on-error: true
+        with:
+          tag_name: v1.0.0
+          name: "E-Commerce-apk"
+          files: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Deploy Web to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
