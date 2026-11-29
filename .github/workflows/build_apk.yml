@@ -40,8 +40,17 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Build Android APK
+        id: build_apk
         run: |
-          flutter build apk --release || (flutter build apk --release -v 2>&1 | tail -n 60 && exit 1)
+          flutter build apk --release > build_apk.log 2>&1
+
+      - name: Upload Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-apk-log
+          path: build_apk.log
+          if-no-files-found: ignore
 
       - name: Build Web
         run: flutter build web --release --base-href "/E-Commerce/"
